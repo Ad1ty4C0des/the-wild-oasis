@@ -1,22 +1,23 @@
 import styled from "styled-components";
 
 const Input = styled.input`
-  border: 1px solid var(--color-grey-200);
-  background-color: var(--color-grey-0);
+  border: 1px solid var(--color-border-control);
+  background-color: var(--color-background-surface);
   border-radius: var(--border-radius-sm);
-  padding: 1rem 1.4rem;
+  padding: 0 1.2rem;
+  height: var(--size-element-md);
   box-shadow: none;
-  transition: all 0.2s ease;
-  font-size: 1.4rem;
+  transition: var(--transition-surface);
+  font-size: var(--text-body);
 
   &:focus {
     outline: none;
-    border-color: var(--color-brand-600);
-    box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.1);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-brand-100);
   }
 
   &::placeholder {
-    color: var(--color-grey-400);
+    color: var(--color-text-muted);
   }
 `;
 

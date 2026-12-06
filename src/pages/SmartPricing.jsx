@@ -23,9 +23,8 @@ const HeaderLeft = styled.div`
 `;
 
 const Subtitle = styled.p`
-  font-family: "Inter", sans-serif;
-  font-size: 1.4rem;
-  color: var(--color-grey-500);
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
 `;
 
 function SmartPricing() {
@@ -33,9 +32,9 @@ function SmartPricing() {
     <>
       <PageHeader>
         <HeaderLeft>
-          <Heading as="h1">AI Smart Pricing</Heading>
+          <Heading as="h1">Pricing</Heading>
           <Subtitle>
-            Dynamic yield management by analyzing historical booking patterns.
+            Suggested nightly rates from past bookings, applied only when you approve them
           </Subtitle>
         </HeaderLeft>
       </PageHeader>

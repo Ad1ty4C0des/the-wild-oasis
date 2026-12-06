@@ -1,27 +1,29 @@
 import styled from "styled-components";
-import UserAvatar from "../features/authentication/UserAvatar";
+import { format } from "date-fns";
 import HeaderMenu from "./HeaderMenu";
 import { HiOutlineBars3 } from "react-icons/hi2";
 import ButtonIcon from "./ButtonIcon";
 
 const StyledHeader = styled.header`
-  background-color: var(--color-grey-0);
-  padding: 1.2rem 4.8rem;
-  border-bottom: 1px solid var(--color-grey-100);
+  height: 5.6rem;
+  padding: 0 3.2rem;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-background-body);
 
   display: flex;
-  gap: 2.4rem;
+  gap: 1.6rem;
   align-items: center;
-  justify-content: flex-end;
-
-  @media (max-width: 1200px) {
-    padding: 1.2rem 3.2rem;
-  }
+  justify-content: space-between;
 
   @media (max-width: 900px) {
-    padding: 1.2rem 2rem;
-    justify-content: space-between;
+    padding: 0 1.6rem;
   }
+`;
+
+const Left = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
 `;
 
 const MobileMenuButton = styled.div`
@@ -32,24 +34,32 @@ const MobileMenuButton = styled.div`
   }
 `;
 
-const HeaderRight = styled.div`
-  display: flex;
-  gap: 2.4rem;
-  align-items: center;
+/* The front desk always knows what day it is */
+const Today = styled.p`
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+
+  & strong {
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
 `;
 
 function Header({ toggleSidebar }) {
+  const now = new Date();
   return (
     <StyledHeader>
-      <MobileMenuButton>
-        <ButtonIcon onClick={toggleSidebar}>
-          <HiOutlineBars3 />
-        </ButtonIcon>
-      </MobileMenuButton>
-      <HeaderRight>
-        <HeaderMenu />
-        <UserAvatar />
-      </HeaderRight>
+      <Left>
+        <MobileMenuButton>
+          <ButtonIcon onClick={toggleSidebar} aria-label="Open menu">
+            <HiOutlineBars3 />
+          </ButtonIcon>
+        </MobileMenuButton>
+        <Today>
+          <strong>{format(now, "EEEE")}</strong> {format(now, "d MMMM yyyy")}
+        </Today>
+      </Left>
+      <HeaderMenu />
     </StyledHeader>
   );
 }

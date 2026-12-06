@@ -7,21 +7,33 @@ import CheckoutButton from "./CheckoutButton";
 
 const StyledTodayItem = styled.li`
   display: grid;
-  grid-template-columns: 9rem 2rem 1fr 7rem 9rem;
+  grid-template-columns: 8.8rem 2rem minmax(0, 1fr) 7.2rem 9.6rem;
   gap: 1.2rem;
   align-items: center;
+  min-height: 5.2rem;
+  font-size: var(--text-body);
 
-  font-size: 1.4rem;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid var(--color-grey-100);
+  &:not(:last-child) {
+    border-bottom: 1px solid var(--color-border);
+  }
 
-  &:first-child {
-    border-top: 1px solid var(--color-grey-100);
+  & > a,
+  & > button {
+    justify-self: end;
   }
 `;
 
 const Guest = styled.div`
   font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
+
+const Nights = styled.div`
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
 `;
 
 function TodayItem({ activity }) {
@@ -33,7 +45,7 @@ function TodayItem({ activity }) {
 
       <Flag src={guests.countryFlag} alt={`Flag of ${guests.country}`} />
       <Guest>{guests.fullName}</Guest>
-      <div>{numNights} nights</div>
+      <Nights>{numNights} {numNights === 1 ? "night" : "nights"}</Nights>
 
       {status === "unconfirmed" && (
         <Button
@@ -42,7 +54,7 @@ function TodayItem({ activity }) {
           as={Link}
           to={`/checkin/${id}`}
         >
-          Check-in
+          Check in
         </Button>
       )}
       {status === "checked-in" && (

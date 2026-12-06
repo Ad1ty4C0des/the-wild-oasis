@@ -3,13 +3,13 @@ import Table from "../../ui/Table";
 import Menus from "../../ui/Menus";
 import Empty from "../../ui/Empty";
 import { useBookings } from "./useBookings";
-import Spinner from "../../ui/Spinner";
+import { TableSkeleton } from "../../ui/Skeleton";
 import Pagination from "../../ui/Pagination";
 
 function BookingTable() {
   const { bookings, isLoading, count } = useBookings();
 
-  if (isLoading) return <Spinner />;
+  if (isLoading) return <TableSkeleton rows={8} />;
   if (!bookings.length) return <Empty resourceName="bookings" />;
 
   return (

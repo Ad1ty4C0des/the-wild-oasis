@@ -17,7 +17,7 @@ const fadeIn = keyframes`
 const scaleUp = keyframes`
   from {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.92);
+    transform: translate(-50%, calc(-50% + 8px)) scale(0.98);
   }
   to {
     opacity: 1;
@@ -39,7 +39,7 @@ const StyledModal = styled.div`
   overflow-y: auto;
 
   /* Entrance animation */
-  animation: ${scaleUp} 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: ${scaleUp} var(--dur-enter) var(--ease) both;
 
   @media (max-width: 600px) {
     padding: 3.2rem 2rem;
@@ -52,12 +52,12 @@ const Overlay = styled.div`
   left: 0;
   width: 100%;
   height: 100vh;
-  background-color: rgba(27, 67, 50, 0.2);
-  backdrop-filter: blur(12px);
+  background-color: var(--backdrop-color);
+  backdrop-filter: blur(2px);
   z-index: 1000;
 
   /* Entrance animation */
-  animation: ${fadeIn} 0.25s ease-out forwards;
+  animation: ${fadeIn} var(--dur-enter) var(--ease) both;
 `;
 
 const Button = styled.button`
@@ -66,7 +66,7 @@ const Button = styled.button`
   padding: 0.4rem;
   border-radius: var(--border-radius-sm);
   transform: translateX(0.8rem);
-  transition: all 0.2s;
+  transition: var(--transition-surface);
   position: absolute;
   top: 1.2rem;
   right: 1.9rem;

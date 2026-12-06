@@ -25,9 +25,8 @@ const HeaderLeft = styled.div`
 `;
 
 const Subtitle = styled.p`
-  font-family: "Inter", sans-serif;
-  font-size: 1.4rem;
-  color: var(--color-grey-500);
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
 `;
 
 function Cabins() {
@@ -35,8 +34,8 @@ function Cabins() {
     <>
       <PageHeader>
         <HeaderLeft>
-          <Heading as="h1">Cabin Resources</Heading>
-          <Subtitle>Manage your property's accommodations and track current status.</Subtitle>
+          <Heading as="h1">Cabins</Heading>
+          <Subtitle>Rates, capacity and discounts for each cabin</Subtitle>
         </HeaderLeft>
         <CabinTableOperations />
       </PageHeader>

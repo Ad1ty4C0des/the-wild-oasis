@@ -1,6 +1,5 @@
 import styled from "styled-components";
 import {
-  HiOutlineSparkles,
   HiOutlineArrowPath,
 } from "react-icons/hi2";
 import Button from "../../ui/Button";
@@ -14,61 +13,33 @@ const SummaryContainer = styled.div`
 `;
 
 const Banner = styled.div`
-  background: linear-gradient(
-    135deg,
-    var(--color-brand-50) 0%,
-    var(--color-grey-0) 100%
-  );
-  border: 1px solid var(--color-brand-200);
-  border-radius: var(--border-radius-lg);
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-container);
   padding: 2rem 2.4rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1.6rem;
-  box-shadow: var(--shadow-sm);
 `;
 
 const BannerText = styled.div`
-  display: flex;
-  align-items: flex-start;
-  gap: 1.4rem;
-
-  & svg {
-    width: 2.8rem;
-    height: 2.8rem;
-    color: var(--color-brand-600);
-    flex-shrink: 0;
-    margin-top: 0.2rem;
-  }
+  max-width: 64ch;
 
   & h3 {
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: var(--color-grey-800);
+    font-size: var(--text-md);
+    font-weight: 500;
+    color: var(--color-text-primary);
     margin-bottom: 0.4rem;
   }
 
   & p {
-    font-size: 1.3rem;
-    color: var(--color-grey-600);
-    line-height: 1.5;
+    font-size: var(--text-body);
+    color: var(--color-text-secondary);
   }
 `;
 
-const Badge = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: var(--color-brand-100);
-  color: var(--color-brand-700);
-  padding: 0.3rem 0.8rem;
-  border-radius: 1.2rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin-left: 0.8rem;
-`;
 
 const StatsGrid = styled.div`
   display: grid;
@@ -77,32 +48,31 @@ const StatsGrid = styled.div`
 `;
 
 const StatCard = styled.div`
-  background: var(--color-grey-0);
-  border: 1px solid var(--color-grey-100);
-  border-radius: var(--border-radius-md);
-  padding: 1.6rem 2rem;
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-container);
+  padding: 2rem 2.4rem;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  box-shadow: var(--shadow-sm);
+  gap: 0.8rem;
 
   & span:first-child {
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 600;
-    color: var(--color-grey-500);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-secondary);
   }
 
   & strong {
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: ${(props) => props.$color || "var(--color-grey-800)"};
+    font-size: var(--text-xl);
+    line-height: 1.1;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: ${(props) => props.$color || "var(--color-text-primary)"};
   }
 
   & small {
-    font-size: 1.15rem;
-    color: var(--color-grey-500);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
   }
 `;
 
@@ -138,14 +108,11 @@ function PricingSummary({ suggestions, analytics, isFetching, onRefresh }) {
     <SummaryContainer>
       <Banner>
         <BannerText>
-          <HiOutlineSparkles />
           <div>
-            <h3>
-              Dynamic Revenue Optimization
-            </h3>
+            <h3>Suggested rates for {totalCabins} cabins</h3>
             <p>
-              AI has analyzed historical occupancy trends, booking velocity, and
-              weekend premiums across {totalCabins} cabins to suggest value-maximizing rates.
+              Based on past occupancy, how far ahead guests book and weekend
+              demand. Nothing changes until you apply a rate.
             </p>
           </div>
         </BannerText>
@@ -155,38 +122,37 @@ function PricingSummary({ suggestions, analytics, isFetching, onRefresh }) {
           size="small"
           onClick={onRefresh}
           disabled={isFetching}
-          style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem" }}
         >
           {isFetching ? <SpinnerMini /> : <HiOutlineArrowPath />}
-          <span>{isFetching ? "Analyzing..." : "Re-run AI Analysis"}</span>
+          <span>{isFetching ? "Analysing" : "Run again"}</span>
         </Button>
       </Banner>
 
       <StatsGrid>
-        <StatCard $color={projectedMonthlyDelta >= 0 ? "var(--color-brand-600)" : "var(--color-red-700)"}>
-          <span>Projected Monthly Delta</span>
+        <StatCard $color={projectedMonthlyDelta >= 0 ? "var(--color-green-700)" : "var(--color-red-700)"}>
+          <span>Projected monthly change</span>
           <strong>
             {projectedMonthlyDelta >= 0 ? `+$${projectedMonthlyDelta.toLocaleString()}` : `-$${Math.abs(projectedMonthlyDelta).toLocaleString()}`}
           </strong>
-          <small>Estimated monthly revenue impact</small>
+          <small>At about 18 booked nights per cabin</small>
         </StatCard>
 
         <StatCard>
-          <span>Average Adjustment</span>
+          <span>Average adjustment</span>
           <strong>{avgChange > 0 ? `+${avgChange}%` : `${avgChange}%`}</strong>
-          <small>Across all cabin listings</small>
+          <small>Across all cabins</small>
         </StatCard>
 
         <StatCard>
-          <span>Portfolio Occupancy</span>
+          <span>Occupancy</span>
           <strong>{avgOccupancy}%</strong>
-          <small>90-day historical baseline</small>
+          <small>Last 90 days</small>
         </StatCard>
 
         <StatCard>
-          <span>Confidence Score</span>
-          <strong>{highConfidenceCount}/{totalCabins} High</strong>
-          <small>Backed by sufficient historical data</small>
+          <span>High confidence</span>
+          <strong>{highConfidenceCount} of {totalCabins}</strong>
+          <small>Cabins with enough booking history</small>
         </StatCard>
       </StatsGrid>
     </SummaryContainer>

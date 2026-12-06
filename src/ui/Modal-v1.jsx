@@ -11,7 +11,7 @@ const StyledModal = styled.div`
   border-radius: var(--border-radius-lg);
   box-shadow: var(--shadow-lg);
   padding: 3.2rem 4rem;
-  transition: all 0.5s;
+  transition: var(--transition-surface);
 `;
 
 const Overlay = styled.div`
@@ -23,7 +23,7 @@ const Overlay = styled.div`
   background-color: var(--backdrop-color);
   backdrop-filter: blur(4px);
   z-index: 1000;
-  transition: all 0.5s;
+  transition: var(--transition-surface);
 `;
 
 const Button = styled.button`
@@ -32,7 +32,7 @@ const Button = styled.button`
   padding: 0.4rem;
   border-radius: var(--border-radius-sm);
   transform: translateX(0.8rem);
-  transition: all 0.2s;
+  transition: var(--transition-surface);
   position: absolute;
   top: 1.2rem;
   right: 1.9rem;

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 const FileInput = styled.input.attrs({ type: "file" })`
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-ui);
   font-size: 1.4rem;
   border-radius: var(--border-radius-sm);
 
@@ -12,10 +12,10 @@ const FileInput = styled.input.attrs({ type: "file" })`
     margin-right: 1.2rem;
     border-radius: var(--border-radius-sm);
     border: none;
-    color: #ffffff;
+    color: var(--color-background-surface);
     background-color: var(--color-brand-600);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--transition-surface);
 
     &:hover {
       background-color: var(--color-brand-700);

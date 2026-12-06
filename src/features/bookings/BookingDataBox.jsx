@@ -15,7 +15,7 @@ import { formatDistanceFromNow, formatCurrency } from "../../utils/helpers";
 const StyledBookingDataBox = styled.section`
   /* Bento Card */
   background-color: var(--color-grey-0);
-  border: 1px solid var(--color-grey-100);
+  border: 1px solid var(--color-border);
   border-radius: var(--border-radius-xl);
 
   overflow: hidden;
@@ -45,7 +45,7 @@ const Header = styled.header`
   }
 
   & span {
-    font-family: "Hanken Grotesk", sans-serif;
+    font-family: var(--font-ui);
     font-size: 2rem;
     margin-left: 4px;
   }
@@ -61,7 +61,7 @@ const Guest = styled.div`
   gap: 1.2rem;
   margin-bottom: 1.6rem;
   color: var(--color-grey-500);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-ui);
 
   & p:first-of-type {
     font-weight: 500;
@@ -83,10 +83,8 @@ const Price = styled.div`
     props.isPaid ? "var(--color-green-700)" : "var(--color-yellow-700)"};
 
   & p:last-child {
-    text-transform: uppercase;
     font-size: 1.3rem;
     font-weight: 600;
-    letter-spacing: 0.05em;
   }
 
   svg {
@@ -101,7 +99,7 @@ const Footer = styled.footer`
   font-size: 1.2rem;
   color: var(--color-grey-500);
   text-align: right;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-ui);
 `;
 
 // A purely presentational component

@@ -8,7 +8,7 @@ import { useOutsideClick } from "../hooks/useOutsideClick";
 const slideIn = keyframes`
   from {
     opacity: 0;
-    transform: translateY(-6px) scale(0.96);
+    transform: translateY(-4px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -28,7 +28,7 @@ const StyledToggle = styled.button`
   padding: 0.4rem;
   border-radius: var(--border-radius-sm);
   transform: translateX(0.8rem);
-  transition: all 0.2s;
+  transition: var(--transition-surface);
 
   &:hover {
     background-color: var(--color-grey-100);
@@ -46,7 +46,7 @@ const StyledList = styled.ul`
 
   background-color: var(--color-grey-0);
   box-shadow: var(--shadow-lg);
-  border: 1px solid var(--color-grey-100);
+  border: 1px solid var(--color-border);
   border-radius: var(--border-radius-md);
   overflow: hidden;
   z-index: 100;
@@ -55,7 +55,7 @@ const StyledList = styled.ul`
   top: ${(props) => props.position.y}px;
 
   /* Entrance animation */
-  animation: ${slideIn} 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: ${slideIn} 160ms var(--ease) both;
   transform-origin: top right;
 `;
 
@@ -66,8 +66,8 @@ const StyledButton = styled.button`
   border: none;
   padding: 1.2rem 2.4rem;
   font-size: 1.4rem;
-  font-family: "Inter", sans-serif;
-  transition: all 0.15s ease;
+  font-family: var(--font-ui);
+  transition: var(--transition-surface);
 
   display: flex;
   align-items: center;
@@ -81,7 +81,7 @@ const StyledButton = styled.button`
     width: 1.6rem;
     height: 1.6rem;
     color: var(--color-grey-400);
-    transition: all 0.2s;
+    transition: var(--transition-surface);
   }
 `;
 

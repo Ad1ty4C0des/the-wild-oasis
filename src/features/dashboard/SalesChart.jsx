@@ -1,7 +1,6 @@
 import styled from "styled-components";
-import DashboardBox from "./DashboardBox";
+import DashboardBox, { BoxHeader, BoxMeta } from "./DashboardBox";
 import Heading from "../../ui/Heading";
-import { useDarkMode } from "../../context/DarkModeContext";
 import {
   Area,
   AreaChart,
@@ -12,115 +11,145 @@ import {
   YAxis,
 } from "recharts";
 import { eachDayOfInterval, format, isSameDay, subDays } from "date-fns";
+import { formatCurrency } from "../../utils/helpers";
+import { prefersReducedMotion } from "../../styles/motion";
 
 const StyledSalesChart = styled(DashboardBox)`
   grid-column: 1 / -1;
 
-  /* Hack to change grid line colors */
-  & .recharts-cartesian-grid-horizontal line,
-  & .recharts-cartesian-grid-vertical line {
-    stroke: var(--color-grey-200);
+  & .recharts-cartesian-grid-horizontal line {
+    stroke: var(--color-chart-grid);
   }
 `;
 
-const ChartHeader = styled.div`
+const Legend = styled.ul`
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  gap: 2rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+
+  & li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
 `;
 
-const TimeBadge = styled.span`
-  font-family: "Inter", sans-serif;
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-brand-600);
-  background-color: var(--color-brand-50);
-  padding: 0.4rem 1.2rem;
-  border-radius: 100px;
+const Key = styled.span`
+  width: 1.2rem;
+  height: 2px;
+  border-radius: 1px;
+  background-color: ${(p) => p.$color};
 `;
+
+const tick = {
+  fill: "var(--color-chart-label)",
+  fontSize: 11,
+  fontFamily: "JetBrains Mono, monospace",
+};
 
 function SalesChart({ bookings, numDays }) {
-  const { isDarkMode } = useDarkMode();
-
   const allDates = eachDayOfInterval({
     start: subDays(new Date(), numDays - 1),
     end: new Date(),
   });
 
   const data = allDates.map((date) => {
+    const day = bookings.filter((booking) =>
+      isSameDay(date, new Date(booking.created_at))
+    );
     return {
-      label: format(date, "MMM dd"),
-      totalSales: bookings
-        .filter((booking) => isSameDay(date, new Date(booking.created_at)))
-        .reduce((acc, cur) => acc + cur.totalPrice, 0),
-      extrasSales: bookings
-        .filter((booking) => isSameDay(date, new Date(booking.created_at)))
-        .reduce((acc, cur) => acc + cur.extrasPrice, 0),
+      label: format(date, "d MMM"),
+      totalSales: day.reduce((acc, cur) => acc + cur.totalPrice, 0),
+      extrasSales: day.reduce((acc, cur) => acc + cur.extrasPrice, 0),
     };
   });
 
-  const colors = isDarkMode
-    ? {
-        totalSales: { stroke: "#6fbc94", fill: "#1b4332" },
-        extrasSales: { stroke: "#ffb688", fill: "#3d2a14" },
-        text: "#c5cdd8",
-        background: "#1a1f2e",
-      }
-    : {
-        totalSales: { stroke: "#1b4332", fill: "#c1ecd4" },
-        extrasSales: { stroke: "#8d4e21", fill: "#ffdbc7" },
-        text: "#4a4843",
-        background: "#ffffff",
-      };
+  const total = data.reduce((acc, d) => acc + d.totalSales, 0);
 
   return (
     <StyledSalesChart>
-      <ChartHeader>
-        <Heading as="h2">Sales Representation</Heading>
-        <TimeBadge>Last {numDays} days</TimeBadge>
-      </ChartHeader>
+      <BoxHeader>
+        <div>
+          <Heading as="h2">Sales</Heading>
+          <BoxMeta>
+            {formatCurrency(total)} from {format(allDates[0], "d MMM")} to{" "}
+            {format(allDates.at(-1), "d MMM")}
+          </BoxMeta>
+        </div>
+        <Legend>
+          <li>
+            <Key $color="var(--color-chart-primary)" /> Total
+          </li>
+          <li>
+            <Key $color="var(--color-chart-label)" /> Extras
+          </li>
+        </Legend>
+      </BoxHeader>
 
-      <ResponsiveContainer height={300} width="100%">
-        <AreaChart data={data}>
+      <ResponsiveContainer height={280} width="100%">
+        <AreaChart key={numDays} data={data} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
+          <defs>
+            <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--color-chart-primary)" stopOpacity={0.16} />
+              <stop offset="100%" stopColor="var(--color-chart-primary)" stopOpacity={0} />
+            </linearGradient>
+          </defs>
           <XAxis
             dataKey="label"
-            tick={{ fill: colors.text, fontSize: 12, fontFamily: "Inter" }}
-            tickLine={{ stroke: colors.text }}
+            tick={tick}
+            tickLine={false}
+            axisLine={false}
+            minTickGap={24}
+            dy={8}
           />
           <YAxis
-            unit="$"
-            tick={{ fill: colors.text, fontSize: 12, fontFamily: "Inter" }}
-            tickLine={{ stroke: colors.text }}
+            tick={tick}
+            tickLine={false}
+            axisLine={false}
+            width={56}
+            tickFormatter={(v) => `$${v >= 1000 ? `${v / 1000}k` : v}`}
           />
-          <CartesianGrid strokeDasharray="4" />
+          <CartesianGrid vertical={false} />
           <Tooltip
+            cursor={{ stroke: "var(--color-border-emphasized)" }}
+            formatter={(value) => formatCurrency(value)}
             contentStyle={{
-              backgroundColor: colors.background,
-              borderRadius: "12px",
-              border: "1px solid var(--color-grey-200)",
-              fontFamily: "Inter",
+              backgroundColor: "var(--color-background-surface)",
+              borderRadius: "8px",
+              border: "1px solid var(--color-border-emphasized)",
+              boxShadow: "var(--shadow-md)",
+              fontFamily: "var(--font-ui)",
               fontSize: "13px",
+              color: "var(--color-text-primary)",
             }}
+            labelStyle={{ color: "var(--color-text-secondary)", marginBottom: 4 }}
           />
           <Area
             dataKey="totalSales"
             type="monotone"
-            stroke={colors.totalSales.stroke}
-            fill={colors.totalSales.fill}
-            strokeWidth="2"
-            name="Total sales"
-            unit="$"
+            stroke="var(--color-chart-primary)"
+            fill="url(#salesFill)"
+            strokeWidth={2}
+            name="Total"
+            isAnimationActive={!prefersReducedMotion()}
+            animationDuration={900}
+            animationEasing="ease-out"
+            activeDot={{ r: 4, strokeWidth: 0 }}
           />
           <Area
             dataKey="extrasSales"
             type="monotone"
-            stroke={colors.extrasSales.stroke}
-            fill={colors.extrasSales.fill}
-            strokeWidth="2"
-            name="Extras sales"
-            unit="$"
+            stroke="var(--color-chart-label)"
+            fill="none"
+            strokeWidth={1.5}
+            strokeDasharray="4 4"
+            name="Extras"
+            isAnimationActive={!prefersReducedMotion()}
+            animationDuration={900}
+            animationBegin={150}
+            animationEasing="ease-out"
+            activeDot={{ r: 3, strokeWidth: 0 }}
           />
         </AreaChart>
       </ResponsiveContainer>

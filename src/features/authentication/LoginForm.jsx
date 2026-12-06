@@ -6,13 +6,9 @@ import SpinnerMini from "../../ui/SpinnerMini";
 import styled from "styled-components";
 
 const StyledLoginForm = styled.form`
-  padding: 2.4rem 3.2rem;
-  background-color: var(--color-grey-0);
-  border: 1px solid var(--color-grey-100);
-  border-radius: var(--border-radius-xl);
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.6rem;
 `;
 
 const FormField = styled.div`
@@ -22,32 +18,19 @@ const FormField = styled.div`
 `;
 
 const Label = styled.label`
-  font-family: "Inter", sans-serif;
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-grey-500);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
 `;
 
 const StyledInput = styled(Input)`
-  padding: 1.2rem 1.6rem;
-  font-size: 1.5rem;
-  border-radius: var(--border-radius-sm);
-
-  &::placeholder {
-    color: var(--color-grey-400);
-    font-size: 1.4rem;
-  }
+  height: var(--size-element-lg);
+  font-size: var(--text-md);
 `;
 
 const SubmitButton = styled(Button)`
   width: 100%;
-  padding: 1.4rem;
-  font-size: 1.6rem;
-  font-weight: 600;
   margin-top: 0.8rem;
-  border-radius: var(--border-radius-sm);
 `;
 
 function LoginForm() {
@@ -72,7 +55,7 @@ function LoginForm() {
   return (
     <StyledLoginForm onSubmit={handleSubmit}>
       <FormField>
-        <Label htmlFor="email">Email Address</Label>
+        <Label htmlFor="email">Email</Label>
         <StyledInput
           type="email"
           id="email"
@@ -88,15 +71,14 @@ function LoginForm() {
         <StyledInput
           type="password"
           id="password"
-          placeholder="••••••••"
-          autoComplete="current-password"
+                    autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           disabled={isLoading}
         />
       </FormField>
       <SubmitButton size="large" disabled={isLoading}>
-        {!isLoading ? "Sign In →" : <SpinnerMini />}
+        {!isLoading ? "Sign in" : <SpinnerMini />}
       </SubmitButton>
     </StyledLoginForm>
   );

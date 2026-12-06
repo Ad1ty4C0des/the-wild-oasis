@@ -2,6 +2,7 @@ import styled from "styled-components";
 import { format, isToday } from "date-fns";
 
 import Tag from "../../ui/Tag";
+import KeyTag from "../../ui/KeyTag";
 import Table from "../../ui/Table";
 import Modal from "../../ui/Modal";
 import Menus from "../../ui/Menus";
@@ -19,35 +20,29 @@ import { useNavigate } from "react-router-dom";
 import { useCheckout } from "../check-in-out/useCheckout";
 import { useDeleteBooking } from "./useDeleteBooking";
 
-const Cabin = styled.div`
-  font-family: "Inter", sans-serif;
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--color-grey-700);
-`;
+const Cabin = styled(KeyTag)``;
 
 const Stacked = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+  min-width: 0;
 
   & span:first-child {
-    font-weight: 600;
-    font-size: 1.4rem;
-    color: var(--color-grey-800);
+    font-weight: 500;
+    color: var(--color-text-primary);
   }
 
   & span:last-child {
-    color: var(--color-grey-500);
-    font-size: 1.2rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
   }
 `;
 
 const Amount = styled.div`
-  font-family: "Inter", sans-serif;
-  font-weight: 600;
-  font-size: 1.4rem;
-  color: var(--color-grey-800);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
 `;
 
 function BookingRow({
@@ -97,7 +92,7 @@ function BookingRow({
           </span>
         </Stacked>
 
-        <Tag type={statusToTagName[status]}>{status.replace("-", " ")}</Tag>
+        <Tag key={status} type={statusToTagName[status]}>{status.replace("-", " ")}</Tag>
 
         <Amount>{formatCurrency(totalPrice)}</Amount>
 

@@ -19,7 +19,7 @@ const StyledCheckbox = styled.div`
 
   & label {
     flex: 1;
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-ui);
     font-size: 1.4rem;
 
     display: flex;

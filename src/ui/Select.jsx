@@ -6,11 +6,11 @@ import { HiChevronDown } from "react-icons/hi2";
 const dropIn = keyframes`
   from {
     opacity: 0;
-    transform: translateY(-8px) scaleY(0.95);
+    transform: translateY(-4px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scaleY(1);
+    transform: none;
   }
 `;
 
@@ -20,7 +20,7 @@ const Wrapper = styled.div`
 `;
 
 const Trigger = styled.button`
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-ui);
   font-size: 1.4rem;
   font-weight: 500;
   padding: 0.8rem 1.2rem;
@@ -35,7 +35,7 @@ const Trigger = styled.button`
   color: var(--color-grey-700);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: var(--transition-surface);
   white-space: nowrap;
   text-align: left;
   min-width: 22rem;
@@ -47,7 +47,7 @@ const Trigger = styled.button`
   &:focus {
     outline: none;
     border-color: var(--color-brand-600);
-    box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.1);
+    box-shadow: 0 0 0 3px var(--color-brand-100);
   }
 `;
 
@@ -57,7 +57,7 @@ const ChevronIcon = styled.span`
   top: 50%;
   transform: translateY(-50%)
     rotate(${(props) => (props.$isOpen ? "180deg" : "0deg")});
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 200ms var(--ease);
   display: flex;
   align-items: center;
   pointer-events: none;
@@ -75,7 +75,7 @@ const DropdownPanel = styled.ul`
   right: 0;
   min-width: 100%;
   background-color: var(--color-grey-0);
-  border: 1px solid var(--color-grey-100);
+  border: 1px solid var(--color-border);
   border-radius: var(--border-radius-md);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
@@ -83,18 +83,18 @@ const DropdownPanel = styled.ul`
   list-style: none;
   padding: 0.4rem 0;
 
-  animation: ${dropIn} 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: ${dropIn} 160ms var(--ease) both;
   transform-origin: top center;
 `;
 
 const Option = styled.li`
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-ui);
   font-size: 1.3rem;
   font-weight: 500;
   padding: 1rem 1.6rem;
   cursor: pointer;
   color: var(--color-grey-600);
-  transition: all 0.15s ease;
+  transition: var(--transition-surface);
   display: flex;
   align-items: center;
   gap: 0.8rem;

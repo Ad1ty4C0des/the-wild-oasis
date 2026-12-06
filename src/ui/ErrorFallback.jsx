@@ -15,7 +15,7 @@ const StyledErrorFallback = styled.main`
 const Box = styled.div`
   /* Bento Card */
   background-color: var(--color-grey-0);
-  border: 1px solid var(--color-grey-100);
+  border: 1px solid var(--color-border);
   border-radius: var(--border-radius-xl);
 
   padding: 4.8rem;
@@ -27,7 +27,7 @@ const Box = styled.div`
   }
 
   & p {
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-ui);
     margin-bottom: 3.2rem;
     color: var(--color-grey-500);
     font-size: 1.4rem;

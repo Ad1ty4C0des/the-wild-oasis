@@ -2,11 +2,11 @@ import styled from 'styled-components';
 
 const ButtonText = styled.button`
   color: var(--color-brand-600);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-ui);
   font-weight: 500;
   font-size: 1.4rem;
   text-align: center;
-  transition: all 0.2s ease;
+  transition: var(--transition-surface);
   background: none;
   border: none;
   border-radius: var(--border-radius-sm);

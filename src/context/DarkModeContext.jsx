@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect } from "react";
+import { flushSync } from "react-dom";
 import { useLocalStorageState } from "../hooks/useLocalStorageState";
 
 const DarkModeContext = createContext();
@@ -22,8 +23,13 @@ function DarkModeProvider({ children }) {
     [isDarkMode]
   );
 
+  /* The whole screen crossfades into the other theme where the browser
+     supports view transitions; elsewhere it switches at once */
   function toggleDarkMode() {
-    setIsDarkMode((isDark) => !isDark);
+    const flip = () => setIsDarkMode((isDark) => !isDark);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) return flip();
+    document.startViewTransition(() => flushSync(flip));
   }
 
   return (

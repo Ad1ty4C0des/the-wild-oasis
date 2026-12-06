@@ -15,9 +15,8 @@ const HeaderLeft = styled.div`
 `;
 
 const Subtitle = styled.p`
-  font-family: "Inter", sans-serif;
-  font-size: 1.4rem;
-  color: var(--color-grey-500);
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
 `;
 
 function Settings() {
@@ -26,7 +25,7 @@ function Settings() {
       <PageHeader>
         <HeaderLeft>
           <Heading as="h1">Settings</Heading>
-          <Subtitle>Manage your property details, configurations, and team preferences.</Subtitle>
+          <Subtitle>Rules that apply to every new booking</Subtitle>
         </HeaderLeft>
       </PageHeader>
       <UpdateSettingsForm />

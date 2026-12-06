@@ -1,62 +1,44 @@
 import styled from "styled-components";
+import { useAnimatedNumber } from "../../hooks/useAnimatedNumber";
 
 const StyledStat = styled.div`
-  /* Bento Card */
-  background-color: var(--color-grey-0);
-  border: 1px solid var(--color-grey-100);
-  border-radius: var(--border-radius-xl);
-
+  background-color: var(--color-background-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-container);
   padding: 2rem 2.4rem;
-  display: grid;
-  grid-template-columns: 5.2rem 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 1.6rem;
-  row-gap: 0.4rem;
-  align-items: center;
-`;
-
-const Icon = styled.div`
-  grid-row: 1 / -1;
-  aspect-ratio: 1;
-  border-radius: 50%;
   display: flex;
-  align-items: center;
-  justify-content: center;
-
-  /* Make these dynamic, based on the received prop */
-  background-color: var(--color-${(props) => props.color}-100);
-
-  & svg {
-    width: 2.4rem;
-    height: 2.4rem;
-    color: var(--color-${(props) => props.color}-700);
-  }
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
 `;
 
-const Title = styled.h5`
-  align-self: end;
-  font-family: "Inter", sans-serif;
-  font-size: 1.1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 600;
-  color: var(--color-grey-500);
+const Title = styled.h3`
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
 `;
 
 const Value = styled.p`
-  font-family: "Hanken Grotesk", sans-serif;
-  font-size: 2.4rem;
-  line-height: 1;
-  font-weight: 700;
-  color: var(--color-grey-800);
+  font-size: var(--text-xl);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
 `;
 
-function Stat({ icon, title, value, color }) {
+const Note = styled.p`
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+`;
+
+function Stat({ title, value, format = (v) => Math.round(v), note }) {
+  const shown = useAnimatedNumber(value);
   return (
     <StyledStat>
-      <Icon color={color}>{icon}</Icon>
       <Title>{title}</Title>
-      <Value>{value}</Value>
+      <Value>{format(shown)}</Value>
+      {note && <Note>{note}</Note>}
     </StyledStat>
   );
 }

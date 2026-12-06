@@ -10,7 +10,7 @@ import styled from "styled-components";
 
 const ProgressBar = styled.div`
   height: 3px;
-  background: linear-gradient(90deg, var(--color-brand-600) 0%, var(--color-accent-500) 100%);
+  background: var(--color-accent);
   border-radius: 100px;
 `;
 
@@ -102,7 +102,7 @@ function SignupForm() {
         >
           Cancel
         </Button>
-        <Button disabled={isLoading}>Create New User →</Button>
+        <Button disabled={isLoading}>Create staff account</Button>
       </FormRow>
     </Form>
   );

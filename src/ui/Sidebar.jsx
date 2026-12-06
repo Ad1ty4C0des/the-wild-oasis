@@ -1,16 +1,16 @@
 import styled from "styled-components";
 import Logo from "./Logo";
 import MainNav from "./MainNav";
-import { HiOutlineMoon, HiOutlineSun, HiArrowRightOnRectangle, HiOutlineXMark } from "react-icons/hi2";
-import { useDarkMode } from "../context/DarkModeContext";
+import { HiArrowRightOnRectangle, HiOutlineXMark } from "react-icons/hi2";
 import { useLogout } from "../features/authentication/useLogout";
+import UserAvatar from "../features/authentication/UserAvatar";
 import SpinnerMini from "./SpinnerMini";
 import ButtonIcon from "./ButtonIcon";
 
 const StyledSidebar = styled.aside`
-  background-color: var(--color-grey-0);
-  padding: 3.2rem 2rem;
-  border-right: 1px solid var(--color-grey-100);
+  background-color: var(--color-background-body);
+  padding: 1.6rem 1.2rem;
+  border-right: 1px solid var(--color-border);
 
   grid-row: 1 / -1;
   display: flex;
@@ -20,12 +20,11 @@ const StyledSidebar = styled.aside`
 
   @media (max-width: 900px) {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0 auto 0 0;
     width: 26rem;
-    height: 100vh;
     z-index: 999;
-    transition: transform 0.3s ease-in-out;
+    box-shadow: var(--shadow-lg);
+    transition: transform var(--dur-enter) var(--ease);
     transform: ${(props) => (props.isOpen ? "translateX(0)" : "translateX(-100%)")};
   }
 `;
@@ -35,14 +34,9 @@ const Overlay = styled.div`
   @media (max-width: 900px) {
     display: ${(props) => (props.isOpen ? "block" : "none")};
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.5);
+    inset: 0;
+    background-color: var(--backdrop-color);
     z-index: 998;
-    backdrop-filter: blur(4px);
-    transition: all 0.3s;
   }
 `;
 
@@ -50,10 +44,7 @@ const HeaderRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  
-  @media (min-width: 901px) {
-    justify-content: center;
-  }
+  height: 4rem;
 `;
 
 const CloseButton = styled.div`
@@ -63,58 +54,17 @@ const CloseButton = styled.div`
   }
 `;
 
-const BottomActions = styled.div`
+const Footer = styled.div`
   margin-top: auto;
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--color-grey-100);
-`;
-
-const SidebarAction = styled.button`
-  display: flex;
   align-items: center;
-  gap: 1.2rem;
-  background: none;
-  border: none;
-  color: var(--color-grey-600);
-  font-size: 1.4rem;
-  font-weight: 500;
-  padding: 1.2rem 2rem;
-  border-radius: var(--border-radius-sm);
-  transition: all 0.2s ease;
-  width: 100%;
-
-  &:hover {
-    background-color: var(--color-grey-50);
-    color: var(--color-grey-800);
-  }
-
-  & svg {
-    width: 2rem;
-    height: 2rem;
-    color: var(--color-grey-400);
-    transition: color 0.2s;
-  }
-
-  &:hover svg {
-    color: var(--color-brand-600);
-  }
-`;
-
-const LogoutAction = styled(SidebarAction)`
-  color: var(--color-red-700);
-  & svg { color: var(--color-red-700); }
-  &:hover { 
-    background-color: var(--color-red-100); 
-    color: var(--color-red-800);
-  }
-  &:hover svg { color: var(--color-red-800); }
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 1.2rem 0.4rem 0 0.8rem;
+  border-top: 1px solid var(--color-border);
 `;
 
 function Sidebar({ isOpen, closeSidebar }) {
-  const { isDarkMode, toggleDarkMode } = useDarkMode();
   const { logout, isLoading } = useLogout();
 
   return (
@@ -124,24 +74,25 @@ function Sidebar({ isOpen, closeSidebar }) {
         <HeaderRow>
           <Logo />
           <CloseButton>
-            <ButtonIcon onClick={closeSidebar}>
+            <ButtonIcon onClick={closeSidebar} aria-label="Close menu">
               <HiOutlineXMark />
             </ButtonIcon>
           </CloseButton>
         </HeaderRow>
-        
+
         <MainNav closeSidebar={closeSidebar} />
 
-        <BottomActions>
-          <SidebarAction onClick={toggleDarkMode}>
-            {isDarkMode ? <HiOutlineSun /> : <HiOutlineMoon />}
-            <span>Dark Mode</span>
-          </SidebarAction>
-          <LogoutAction onClick={logout} disabled={isLoading}>
+        <Footer>
+          <UserAvatar />
+          <ButtonIcon
+            onClick={logout}
+            disabled={isLoading}
+            aria-label="Log out"
+            title="Log out"
+          >
             {!isLoading ? <HiArrowRightOnRectangle /> : <SpinnerMini />}
-            <span>Logout</span>
-          </LogoutAction>
-        </BottomActions>
+          </ButtonIcon>
+        </Footer>
       </StyledSidebar>
     </>
   );

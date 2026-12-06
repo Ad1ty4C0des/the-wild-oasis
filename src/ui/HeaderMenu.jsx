@@ -1,6 +1,5 @@
 import styled from "styled-components";
 import ButtonIcon from "./ButtonIcon";
-import { HiOutlineBell } from "react-icons/hi2";
 import { HiOutlineUser } from "react-icons/hi2";
 import { useNavigate } from "react-router-dom";
 import DarkModeToggle from "./DarkModeToggle";
@@ -16,15 +15,14 @@ function HeaderMenu() {
   return (
     <StyledHeaderMenu>
       <li>
-        <ButtonIcon>
-          <HiOutlineBell />
-        </ButtonIcon>
-      </li>
-      <li>
         <DarkModeToggle />
       </li>
       <li>
-        <ButtonIcon onClick={() => navigate("/account")}>
+        <ButtonIcon
+          onClick={() => navigate("/account")}
+          aria-label="Your account"
+          title="Your account"
+        >
           <HiOutlineUser />
         </ButtonIcon>
       </li>

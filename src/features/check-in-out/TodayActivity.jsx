@@ -1,55 +1,24 @@
 import styled from "styled-components";
 
 import Heading from "../../ui/Heading";
+import DashboardBox, { BoxHeader, BoxMeta } from "../dashboard/DashboardBox";
 import { useTodaActivity } from "./useTodayActivity";
 import Spinner from "../../ui/Spinner";
 import TodayItem from "./TodayItem";
+import HairlineFigure from "../../ui/HairlineFigure";
 
-const StyledToday = styled.div`
-  /* Bento Card */
-  background-color: var(--color-grey-0);
-  border: 1px solid var(--color-grey-100);
-  border-radius: var(--border-radius-xl);
-
-  padding: 2.4rem 3.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2.4rem;
+const StyledToday = styled(DashboardBox)`
   grid-column: 1 / span 2;
+  max-height: 40rem;
 
   @media (max-width: 1200px) {
     grid-column: 1 / -1;
   }
-
-  @media (max-width: 600px) {
-    padding: 2rem 2rem;
-  }
-`;
-
-const TodayHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-`;
-
-const ViewAll = styled.span`
-  font-family: "Inter", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-grey-500);
-  cursor: pointer;
-  transition: color 0.2s;
-
-  &:hover {
-    color: var(--color-brand-600);
-  }
 `;
 
 const TodayList = styled.ul`
-  overflow: scroll;
-  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-x: clip;
 
   /* Removing scrollbars for webkit, firefox, and ms, respectively */
   &::-webkit-scrollbar {
@@ -59,12 +28,20 @@ const TodayList = styled.ul`
   -ms-overflow-style: none;
 `;
 
-const NoActivity = styled.p`
+const NoActivity = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  font-size: 1.4rem;
-  font-weight: 500;
-  color: var(--color-grey-500);
-  margin-top: 0.8rem;
+  font-size: var(--text-body);
+  color: var(--color-text-muted);
+
+  & > div {
+    width: 100%;
+    max-width: 26rem;
+  }
 `;
 
 function TodayActivity() {
@@ -72,10 +49,10 @@ function TodayActivity() {
 
   return (
     <StyledToday>
-      <TodayHeader>
-        <Heading as="h2">Today's Activity</Heading>
-        <ViewAll>View All</ViewAll>
-      </TodayHeader>
+      <BoxHeader>
+        <Heading as="h2">Arrivals and departures</Heading>
+        {!isLoading && <BoxMeta>{activities?.length ?? 0} today</BoxMeta>}
+      </BoxHeader>
 
       {!isLoading ? (
         activities?.length > 0 ? (
@@ -85,7 +62,12 @@ function TodayActivity() {
             ))}
           </TodayList>
         ) : (
-          <NoActivity>No activity today...</NoActivity>
+          <NoActivity>
+            <div>
+              <HairlineFigure name="keys" plate="var(--color-background-surface)" />
+            </div>
+            Every key is on the board: no arrivals or departures today
+          </NoActivity>
         )
       ) : (
         <Spinner />

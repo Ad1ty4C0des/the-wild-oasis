@@ -44,19 +44,19 @@ const Buttons = styled.div`
 const PaginationButton = styled.button`
   background-color: ${(props) =>
     props.active ? " var(--color-brand-600)" : "var(--color-grey-0)"};
-  color: ${(props) => (props.active ? "#ffffff" : "var(--color-grey-600)")};
-  border: 1px solid var(--color-grey-200);
+  color: ${(props) => (props.active ? "var(--color-on-accent)" : "var(--color-grey-600)")};
+  border: 1px solid var(--color-border-control);
   border-radius: var(--border-radius-sm);
   font-weight: 500;
   font-size: 1.3rem;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-ui);
 
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
   padding: 0.6rem 1.2rem;
-  transition: all 0.2s ease;
+  transition: var(--transition-surface);
 
   &:has(span:last-child) {
     padding-left: 0.4rem;
@@ -73,7 +73,7 @@ const PaginationButton = styled.button`
 
   &:hover:not(:disabled) {
     background-color: var(--color-brand-600);
-    color: #ffffff;
+    color: var(--color-background-surface);
     border-color: var(--color-brand-600);
   }
 

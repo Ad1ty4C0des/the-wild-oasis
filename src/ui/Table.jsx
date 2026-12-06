@@ -1,12 +1,13 @@
 import { createContext, useContext } from "react";
 import styled from "styled-components";
+import { rowIn, stagger } from "../styles/motion";
 
 const StyledTable = styled.div`
-  background-color: var(--color-grey-0);
-  border: 1px solid var(--color-grey-100);
-  border-radius: var(--border-radius-xl);
+  background-color: var(--color-background-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-container);
   overflow: hidden;
-  font-size: 1.4rem;
+  font-size: var(--text-body);
   overflow-x: auto;
 `;
 
@@ -20,16 +21,13 @@ const CommonRow = styled.header`
 `;
 
 const StyledHeader = styled(CommonRow)`
-  padding: 1.6rem 2.4rem;
-
-  background-color: var(--color-grey-50);
-  border-bottom: 1px solid var(--color-grey-100);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: "Inter", sans-serif;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--color-grey-500);
+  height: 4rem;
+  padding: 0 2.4rem;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
 `;
 
 const StyledBody = styled.section`
@@ -37,21 +35,23 @@ const StyledBody = styled.section`
 `;
 
 const StyledRow = styled(CommonRow)`
-  padding: 1.6rem 2.4rem;
-  
+  min-height: 6.4rem;
+  padding: 1.2rem 2.4rem;
+
   &:not(:last-child) {
-    border-bottom: 1px solid var(--color-grey-100);
+    border-bottom: 1px solid var(--color-border);
   }
 
   &:hover {
     background-color: var(--color-grey-50);
   }
 
-  transition: background-color 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease);
+  ${stagger({ step: 25, max: 12, anim: rowIn, dur: 240 })}
 `;
 
 const Footer = styled.footer`
-  background-color: var(--color-grey-50);
+  border-top: 1px solid var(--color-border);
   display: flex;
   justify-content: center;
   padding: 1.2rem;
@@ -62,11 +62,10 @@ const Footer = styled.footer`
 `;
 
 const Empty = styled.p`
-  font-size: 1.6rem;
-  font-weight: 500;
+  font-size: var(--text-body);
   text-align: center;
-  margin: 2.4rem;
-  color: var(--color-grey-500);
+  margin: 4.8rem 2.4rem;
+  color: var(--color-text-muted);
 `;
 
 const TableContext = createContext();
@@ -100,7 +99,7 @@ function Row({ children }) {
 }
 
 function Body({ data, render }) {
-  if (!data.length) return <Empty>No data</Empty>;
+  if (!data.length) return <Empty>Nothing here yet</Empty>;
 
   return <StyledBody>{data.map(render)}</StyledBody>;
 }

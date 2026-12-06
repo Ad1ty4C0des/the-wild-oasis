@@ -2,35 +2,37 @@ import styled from "styled-components";
 import { useMoveBack } from "../hooks/useMoveBack";
 import Heading from "../ui/Heading";
 import Button from "../ui/Button";
+import HairlineFigure from "../ui/HairlineFigure";
+import { fadeRise } from "../styles/motion";
 
 const StyledPageNotFound = styled.main`
-  height: 100vh;
-  background-color: var(--color-grey-50);
+  min-height: 100vh;
+  background-color: var(--color-background-body);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4.8rem;
+  padding: 4.8rem 2.4rem;
 `;
 
 const Box = styled.div`
-  /* Bento Card */
-  background-color: var(--color-grey-0);
-  border: 1px solid var(--color-grey-100);
-  border-radius: var(--border-radius-xl);
-  padding: 4.8rem;
-  flex: 0 1 64rem;
+  flex: 0 1 56rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-
-  & h1 {
-    margin-bottom: 1.6rem;
-  }
+  gap: 1.6rem;
+  animation: ${fadeRise} 320ms var(--ease) both;
 
   & p {
-    font-family: "Inter", sans-serif;
-    margin-bottom: 3.2rem;
-    color: var(--color-grey-500);
-    font-size: 1.4rem;
+    color: var(--color-text-secondary);
+    font-size: var(--text-md);
+    margin-bottom: 0.8rem;
   }
+`;
+
+const Figure = styled.div`
+  width: 100%;
+  max-width: 44rem;
 `;
 
 function PageNotFound() {
@@ -39,12 +41,13 @@ function PageNotFound() {
   return (
     <StyledPageNotFound>
       <Box>
-        <Heading as="h1">
-          The page you are looking for could not be found 🔍
-        </Heading>
-        <p>It might have been removed, or the URL may be incorrect.</p>
+        <Figure>
+          <HairlineFigure name="cabins" playOnce />
+        </Figure>
+        <Heading as="h1">No cabin at this address</Heading>
+        <p>The page may have moved, or the link has a typo</p>
         <Button onClick={moveBack} size="large">
-          &larr; Go back
+          Go back
         </Button>
       </Box>
     </StyledPageNotFound>

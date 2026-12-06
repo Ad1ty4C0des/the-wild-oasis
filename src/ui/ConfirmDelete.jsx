@@ -10,7 +10,7 @@ const StyledConfirmDelete = styled.div`
 
   & p {
     color: var(--color-grey-500);
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-ui);
     font-size: 1.4rem;
     line-height: 1.6;
     margin-bottom: 0.8rem;

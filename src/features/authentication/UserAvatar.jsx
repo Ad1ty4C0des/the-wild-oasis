@@ -3,40 +3,41 @@ import { useUser } from "./useUser";
 
 const StyledUserAvatar = styled.div`
   display: flex;
-  gap: 1.2rem;
+  gap: 1rem;
   align-items: center;
-  font-weight: 500;
-  font-size: 1.4rem;
-  font-family: "Inter", sans-serif;
-  color: var(--color-grey-700);
+  min-width: 0;
 `;
 
 const Avatar = styled.img`
   display: block;
-  width: 3.6rem;
+  width: 3.2rem;
   aspect-ratio: 1;
   object-fit: cover;
   object-position: center;
   border-radius: 50%;
-  outline: 2px solid var(--color-grey-100);
-  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--color-border);
 `;
 
 const UserInfo = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  min-width: 0;
 `;
 
 const UserName = styled.span`
-  font-weight: 600;
-  font-size: 1.4rem;
-  color: var(--color-grey-800);
+  font-weight: 500;
+  font-size: var(--text-body);
+  line-height: 1.3;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 `;
 
 const UserRole = styled.span`
-  font-size: 1.1rem;
-  color: var(--color-grey-500);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  color: var(--color-text-muted);
 `;
 
 function UserAvatar() {
@@ -45,10 +46,7 @@ function UserAvatar() {
 
   return (
     <StyledUserAvatar>
-      <Avatar
-        src={avatar || "default-user.jpg"}
-        alt={`Avatar of ${fullName}`}
-      />
+      <Avatar src={avatar || "default-user.jpg"} alt="" />
       <UserInfo>
         <UserName>{fullName}</UserName>
         <UserRole>Manager</UserRole>

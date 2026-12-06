@@ -1,39 +1,51 @@
 import { useSearchParams } from "react-router-dom";
-import styled, { css } from "styled-components";
+import styled from "styled-components";
 
 const StyledFilter = styled.div`
-  background-color: var(--color-grey-0);
-  border: 1px solid var(--color-grey-100);
+  position: relative;
+  background-color: var(--color-background-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  padding: 0.2rem;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+`;
+
+/* The white highlight slides to the chosen option: every option is the same
+   width, so moving it is one translateX of whole option widths */
+const Highlight = styled.span`
+  position: absolute;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  left: 0.2rem;
+  width: calc((100% - 0.4rem) / ${(p) => p.$count});
+  border-radius: 6px;
+  background-color: var(--color-background-surface);
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
-  border-radius: var(--border-radius-sm);
-  padding: 0.4rem;
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
+  transform: translateX(${(p) => p.$index * 100}%);
+  transition: transform 260ms var(--ease);
+  pointer-events: none;
 `;
 
 const FilterButton = styled.button`
+  position: relative;
+  z-index: 1;
+  height: 3rem;
+  padding: 0 1.2rem;
   background-color: transparent;
   border: none;
-
-  ${(props) =>
-    props.active &&
-    css`
-      background-color: var(--color-brand-600);
-      color: #ffffff;
-    `}
-
-  border-radius: var(--border-radius-sm);
-  font-family: "Inter", sans-serif;
+  border-radius: 6px;
+  font-family: var(--font-ui);
   font-weight: 500;
-  font-size: 1.3rem;
-  /* To give the same height as select */
-  padding: 0.5rem 1rem;
-  transition: all 0.2s ease;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  color: ${(p) => (p.active ? "var(--color-text-primary)" : "var(--color-text-secondary)")};
+  transition: var(--transition-surface);
 
   &:hover:not(:disabled) {
-    background-color: var(--color-brand-600);
-    color: #ffffff;
+    color: var(--color-text-primary);
   }
 `;
 
@@ -50,10 +62,16 @@ function Filter({ filterField, options }) {
 
   return (
     <StyledFilter>
+      <Highlight
+        aria-hidden="true"
+        $count={options.length}
+        $index={Math.max(0, options.findIndex((o) => o.value === currentFilter))}
+      />
       {options.map((option) => (
         <FilterButton
           key={option.value}
           active={option.value === currentFilter}
+          aria-pressed={option.value === currentFilter}
           onClick={() => handleClick(option.value)}
         >
           {option.label}

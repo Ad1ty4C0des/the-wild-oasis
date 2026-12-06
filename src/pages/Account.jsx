@@ -11,17 +11,16 @@ const PageHeader = styled.div`
 `;
 
 const Subtitle = styled.p`
-  font-family: "Inter", sans-serif;
-  font-size: 1.4rem;
-  color: var(--color-grey-500);
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
 `;
 
 function Account() {
   return (
     <>
       <PageHeader>
-        <Heading as="h1">Your Account</Heading>
-        <Subtitle>Manage your personal details and security settings.</Subtitle>
+        <Heading as="h1">Your account</Heading>
+        <Subtitle>Your name, photo and password</Subtitle>
       </PageHeader>
 
       <Row>

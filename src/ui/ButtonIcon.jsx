@@ -1,25 +1,30 @@
 import styled from "styled-components";
 
 const ButtonIcon = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-element-md);
+  height: var(--size-element-md);
   background: none;
-  border: none;
-  padding: 0.8rem;
-  border-radius: var(--border-radius-sm);
-  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  border-radius: var(--radius-element);
+  transition: var(--transition-surface);
 
   &:hover {
-    background-color: var(--color-grey-100);
+    background-color: var(--color-background-muted);
   }
 
   & svg {
-    width: 2.2rem;
-    height: 2.2rem;
-    color: var(--color-grey-500);
-    transition: color 0.2s ease;
+    width: 1.8rem;
+    height: 1.8rem;
+    stroke-width: 1.5;
+    color: var(--color-text-secondary);
+    transition: var(--transition-surface);
   }
 
   &:hover svg {
-    color: var(--color-grey-700);
+    color: var(--color-text-primary);
   }
 `;
 

@@ -44,7 +44,7 @@ const PriceText = styled.span`
 `;
 
 const SuggestedPriceText = styled.span`
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.5rem;
   color: ${(props) =>
     props.$isIncrease ? "var(--color-brand-600)" : "var(--color-red-700)"};

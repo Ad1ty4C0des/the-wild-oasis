@@ -23,9 +23,8 @@ const HeaderLeft = styled.div`
 `;
 
 const Subtitle = styled.p`
-  font-family: "Inter", sans-serif;
-  font-size: 1.4rem;
-  color: var(--color-grey-500);
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
 `;
 
 function Bookings() {
@@ -34,7 +33,7 @@ function Bookings() {
       <PageHeader>
         <HeaderLeft>
           <Heading as="h1">Bookings</Heading>
-          <Subtitle>Manage the guest lifecycle, reservations, and current stays.</Subtitle>
+          <Subtitle>Every reservation, from unconfirmed to checked out</Subtitle>
         </HeaderLeft>
         <BookingTableOperations />
       </PageHeader>

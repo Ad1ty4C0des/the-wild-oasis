@@ -10,18 +10,16 @@ const PageHeader = styled.div`
 `;
 
 const Subtitle = styled.p`
-  font-family: "Inter", sans-serif;
-  font-size: 1.4rem;
-  color: var(--color-grey-500);
-  text-align: center;
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
 `;
 
 function NewUsers() {
   return (
     <>
       <PageHeader>
-        <Heading as="h1">Create New User</Heading>
-        <Subtitle>Add a new staff member to the system to grant management access.</Subtitle>
+        <Heading as="h1">Add a staff member</Heading>
+        <Subtitle>Create a front desk login for someone on the team</Subtitle>
       </PageHeader>
       <SignupForm />
     </>

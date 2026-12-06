@@ -1,4 +1,4 @@
-import Spinner from "../../ui/Spinner";
+import { TableSkeleton } from "../../ui/Skeleton";
 import CabinRow from "./CabinRow";
 import { useCabins } from "./useCabins";
 import Table from "../../ui/Table";
@@ -10,7 +10,7 @@ function CabinTable() {
   const { isLoading, cabins } = useCabins();
   const [searchParams] = useSearchParams();
 
-  if (isLoading) return <Spinner />;
+  if (isLoading) return <TableSkeleton rows={8} />;
   if (!cabins.length) return <Empty resourceName="cabins" />;
 
   const fliterValue = searchParams.get("discount") || "all";

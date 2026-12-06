@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styled from "styled-components";
 import Table from "../../ui/Table";
-import Spinner from "../../ui/Spinner";
+import { TableSkeleton } from "../../ui/Skeleton";
 import Button from "../../ui/Button";
 import PricingSummary from "./PricingSummary";
 import SmartPricingRow from "./SmartPricingRow";
@@ -9,7 +9,7 @@ import { usePricingSuggestions } from "./usePricingSuggestions";
 
 const ErrorBox = styled.div`
   background: var(--color-grey-0);
-  border: 1px solid var(--color-grey-200);
+  border: 1px solid var(--color-border-control);
   border-radius: var(--border-radius-md);
   padding: 3.2rem;
   text-align: center;
@@ -26,7 +26,7 @@ const ErrorBox = styled.div`
 
 const EmptyBox = styled.div`
   background: var(--color-grey-0);
-  border: 1px solid var(--color-grey-200);
+  border: 1px solid var(--color-border-control);
   border-radius: var(--border-radius-md);
   padding: 4rem 2rem;
   text-align: center;
@@ -59,12 +59,12 @@ function SmartPricingTable() {
     setDismissedIds([]);
   }
 
-  if (isLoading) return <Spinner />;
+  if (isLoading) return <TableSkeleton rows={8} />;
 
   if (error) {
     return (
       <ErrorBox>
-        <p>Could not generate AI pricing recommendations right now.</p>
+        <p>Could not load suggested rates right now</p>
         <Button onClick={() => refetch()}>Try Again</Button>
       </ErrorBox>
     );
@@ -104,9 +104,9 @@ function SmartPricingTable() {
             <div>Cabin</div>
             <div>Current</div>
             <div>Occupancy</div>
-            <div>AI Suggested</div>
+            <div>Suggested</div>
             <div>Change</div>
-            <div>AI Signals & Reasoning</div>
+            <div>Why</div>
             <div>Actions</div>
           </Table.Header>
 

@@ -10,33 +10,27 @@ import Modal from "../../ui/Modal";
 import ConfirmDelete from "../../ui/ConfirmDelete";
 import Table from "../../ui/Table";
 import Menus from "../../ui/Menus";
+import KeyTag from "../../ui/KeyTag";
 
 const Img = styled.img`
   display: block;
-  width: 6.4rem;
+  width: 7.2rem;
   aspect-ratio: 3 / 2;
   object-fit: cover;
   object-position: center;
-  border-radius: var(--border-radius-sm);
-  transform: scale(1.5) translateX(-7px);
+  border-radius: 6px;
 `;
 
-const Cabin = styled.div`
-  font-family: "Inter", sans-serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--color-grey-700);
-`;
+const Cabin = styled(KeyTag)``;
 
 const Price = styled.div`
-  font-family: "Inter", sans-serif;
-  font-weight: 600;
-  color: var(--color-grey-800);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
 `;
 
 const Discount = styled.div`
-  font-family: "Inter", sans-serif;
-  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--color-green-700);
 `;
 
