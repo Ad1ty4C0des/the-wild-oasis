@@ -81,18 +81,19 @@ function CabinRow({ cabin }) {
                   icon={<HiSquare2Stack />}
                   onClick={handleDuplicate}
                   disabled={isCreating}
+                  write
                 >
                   Duplicate
                 </Menus.Button>
 
                 <Modal.Open opens="edit">
-                  <Menus.Button icon={<HiPencil />} disabled={isCreating}>
+                  <Menus.Button icon={<HiPencil />} disabled={isCreating} write>
                     Edit
                   </Menus.Button>
                 </Modal.Open>
 
                 <Modal.Open opens="delete">
-                  <Menus.Button icon={<HiTrash />} disabled={isCreating}>
+                  <Menus.Button icon={<HiTrash />} disabled={isCreating} write>
                     Delete
                   </Menus.Button>
                 </Modal.Open>

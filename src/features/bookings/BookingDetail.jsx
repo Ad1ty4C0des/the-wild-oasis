@@ -60,8 +60,8 @@ function BookingDetail() {
 
       <ButtonGroup>
         {status === "unconfirmed" && (
-          <Button onClick={() => navigate(`/checkin/${bookingId}`)}>
-            Check-in
+          <Button write onClick={() => navigate(`/checkin/${bookingId}`)}>
+            Check in
           </Button>
         )}
 
@@ -70,14 +70,17 @@ function BookingDetail() {
             icon={<HiArrowUpOnSquare />}
             onClick={() => checkout(bookingId)}
             disabled={isCheckingOut}
+            write
           >
-            Check-out
+            Check out
           </Button>
         )}
 
         <Modal>
           <Modal.Open opens="delete">
-            <Button variation="danger">Delete Booking</Button>
+            <Button variation="danger" write>
+              Delete booking
+            </Button>
           </Modal.Open>
           <Modal.Window name="delete">
             <ConfirmDelete

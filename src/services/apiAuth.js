@@ -1,6 +1,9 @@
+import { assertCanWrite } from "./visitor";
 import supabase, { supabaseUrl } from "./supabase";
 
 export async function signup({ fullName, email, password }) {
+  await assertCanWrite();
+
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
@@ -46,6 +49,8 @@ export async function logout() {
 }
 
 export async function updateCurrentUser({ fullName, avatar, password }) {
+  await assertCanWrite();
+
   // 1. update password OR fullName
   let updateData;
   if (password) updateData = { password };

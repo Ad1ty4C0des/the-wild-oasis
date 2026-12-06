@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { HiEllipsisVertical } from "react-icons/hi2";
 import styled, { keyframes } from "styled-components";
 import { useOutsideClick } from "../hooks/useOutsideClick";
+import { useUser } from "../features/authentication/useUser";
+import { VISITOR_MESSAGE } from "../services/visitor";
 
 /* ── Animations ── */
 const slideIn = keyframes`
@@ -73,8 +75,12 @@ const StyledButton = styled.button`
   align-items: center;
   gap: 1.6rem;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: var(--color-grey-50);
+  }
+
+  &:disabled {
+    color: var(--color-text-muted);
   }
 
   & svg {
@@ -139,15 +145,22 @@ function List({ id, children }) {
   );
 }
 
-function Button({ children, icon, onClick, disabled }) {
+function Button({ children, icon, onClick, disabled, write = false }) {
   const { close } = useContext(MenusContext);
+  const { isVisitor } = useUser();
+  const locked = write && isVisitor;
   function handleClick() {
+    if (locked) return;
     onClick?.();
     close();
   }
   return (
     <li>
-      <StyledButton onClick={handleClick} disabled={disabled}>
+      <StyledButton
+        onClick={handleClick}
+        disabled={disabled || locked}
+        title={locked ? VISITOR_MESSAGE : undefined}
+      >
         {icon}
         <span>{children}</span>
       </StyledButton>

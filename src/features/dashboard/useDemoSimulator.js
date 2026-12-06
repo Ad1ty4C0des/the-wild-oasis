@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ensureFreshDemoData } from "../../services/demoSimulator";
+import { useUser } from "../authentication/useUser";
 
 /**
  * Hook that checks data freshness on dashboard mount and
@@ -12,8 +13,11 @@ import { ensureFreshDemoData } from "../../services/demoSimulator";
 export function useDemoSimulator() {
   const queryClient = useQueryClient();
   const hasRun = useRef(false);
+  const { isVisitor } = useUser();
 
   useEffect(() => {
+    // visitors are read-only, so the browser-side seeder never runs for them
+    if (isVisitor) return;
     // Only run once per dashboard mount
     if (hasRun.current) return;
     hasRun.current = true;
@@ -36,6 +40,6 @@ export function useDemoSimulator() {
     }
 
     checkAndSeed();
-  }, [queryClient]);
+  }, [queryClient, isVisitor]);
 }
 

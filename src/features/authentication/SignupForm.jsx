@@ -102,7 +102,9 @@ function SignupForm() {
         >
           Cancel
         </Button>
-        <Button disabled={isLoading}>Create staff account</Button>
+        <Button write disabled={isLoading}>
+          Create staff account
+        </Button>
       </FormRow>
     </Form>
   );

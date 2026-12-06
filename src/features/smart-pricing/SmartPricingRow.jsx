@@ -220,6 +220,7 @@ function SmartPricingRow({ suggestion, analytics, onDismiss }) {
             variation="primary"
             onClick={handleApply}
             disabled={isApplying}
+            write
           >
             {isApplying ? <SpinnerMini /> : "Apply"}
           </Button>

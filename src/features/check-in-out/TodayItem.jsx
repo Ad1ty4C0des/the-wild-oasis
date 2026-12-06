@@ -53,6 +53,7 @@ function TodayItem({ activity }) {
           variation="primary"
           as={Link}
           to={`/checkin/${id}`}
+          write
         >
           Check in
         </Button>

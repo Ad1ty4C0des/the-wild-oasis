@@ -5,6 +5,7 @@ import Header from "./Header";
 import styled from "styled-components";
 import { stagger } from "../styles/motion";
 import AIChatButton from "../features/ai-chat/AIChatButton";
+import VisitorBar from "./VisitorBar";
 
 const StyledAppLayout = styled.div`
   display: grid;
@@ -48,6 +49,7 @@ function AppLayout() {
       <Header toggleSidebar={() => setIsSidebarOpen((s) => !s)} />
       <Sidebar isOpen={isSidebarOpen} closeSidebar={() => setIsSidebarOpen(false)} />
       <Main>
+        <VisitorBar />
         <Container key={pathname}>
           <Outlet />
         </Container>

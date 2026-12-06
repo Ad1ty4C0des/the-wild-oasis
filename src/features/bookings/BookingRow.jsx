@@ -110,6 +110,7 @@ function BookingRow({
               <Menus.Button
                 icon={<HiArrowDownOnSquare />}
                 onClick={() => navigate(`/checkin/${bookingId}`)}
+                write
               >
                 Check-in
               </Menus.Button>
@@ -120,13 +121,16 @@ function BookingRow({
                 icon={<HiArrowUpOnSquare />}
                 onClick={() => checkout(bookingId)}
                 disabled={isCheckingOut}
+                write
               >
                 Check-out
               </Menus.Button>
             )}
 
             <Modal.Open opens="delete">
-              <Menus.Button icon={<HiTrash />}>Delete booking</Menus.Button>
+              <Menus.Button icon={<HiTrash />} write>
+                Delete booking
+              </Menus.Button>
             </Modal.Open>
           </Menus.List>
         </Menus.Menu>

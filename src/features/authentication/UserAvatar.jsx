@@ -41,15 +41,15 @@ const UserRole = styled.span`
 `;
 
 function UserAvatar() {
-  const { user } = useUser();
-  const { fullName, avatar } = user.user_metadata;
+  const { user, isVisitor } = useUser();
+  const { fullName, avatar } = user.user_metadata || {};
 
   return (
     <StyledUserAvatar>
       <Avatar src={avatar || "default-user.jpg"} alt="" />
       <UserInfo>
-        <UserName>{fullName}</UserName>
-        <UserRole>Manager</UserRole>
+        <UserName>{isVisitor ? "Visitor" : fullName || user.email?.split("@")[0]}</UserName>
+        <UserRole>{isVisitor ? "Read-only demo" : "Manager"}</UserRole>
       </UserInfo>
     </StyledUserAvatar>
   );

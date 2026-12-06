@@ -72,7 +72,9 @@ function UpdateUserDataForm() {
         >
           Cancel
         </Button>
-        <Button disabled={isUpdating}>Update account</Button>
+        <Button write disabled={isUpdating}>
+          Update account
+        </Button>
       </FormRow>
     </Form>
   );

@@ -1,3 +1,4 @@
+import { assertCanWrite } from "./visitor";
 import { PAGE_SIZE } from "../utils/constants";
 import { getToday } from "../utils/helpers";
 import supabase from "./supabase";
@@ -105,6 +106,8 @@ export async function getStaysTodayActivity() {
 }
 
 export async function updateBooking(id, obj) {
+  await assertCanWrite();
+
   const { data, error } = await supabase
     .from("bookings")
     .update(obj)
@@ -120,6 +123,8 @@ export async function updateBooking(id, obj) {
 }
 
 export async function deleteBooking(id) {
+  await assertCanWrite();
+
   // REMEMBER RLS POLICIES
   const { data, error } = await supabase.from("bookings").delete().eq("id", id);
 

@@ -2,6 +2,9 @@ import styled from "styled-components";
 import LoginForm from "../features/authentication/LoginForm";
 import Logo from "../ui/Logo";
 import CabinsFigure from "../ui/CabinsFigure";
+import Button from "../ui/Button";
+import SpinnerMini from "../ui/SpinnerMini";
+import { useVisitorLogin } from "../features/authentication/useVisitorLogin";
 
 const LoginLayout = styled.main`
   min-height: 100vh;
@@ -56,6 +59,38 @@ const Intro = styled.div`
   }
 `;
 
+const Divider = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-border);
+  }
+`;
+
+const Demo = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+
+  & > button {
+    width: 100%;
+  }
+
+  & p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+`;
+
 const Footnote = styled.p`
   font-size: var(--text-xs);
   color: var(--color-text-muted);
@@ -73,6 +108,7 @@ const FigurePanel = styled.section`
 `;
 
 function Login() {
+  const { enterDemo, isLoading } = useVisitorLogin();
   return (
     <LoginLayout>
       <FormPanel>
@@ -83,6 +119,18 @@ function Login() {
             <p>Bookings, check-ins and cabins for The Wild Oasis</p>
           </Intro>
           <LoginForm />
+          <Demo>
+            <Divider>or</Divider>
+            <Button
+              variation="secondary"
+              size="large"
+              onClick={() => enterDemo()}
+              disabled={isLoading}
+            >
+              {isLoading ? <SpinnerMini /> : "View the live demo"}
+            </Button>
+            <p>Look around as a visitor. Nothing can be changed</p>
+          </Demo>
         </FormContainer>
         <Footnote>Staff accounts only. Ask a manager for access.</Footnote>
       </FormPanel>

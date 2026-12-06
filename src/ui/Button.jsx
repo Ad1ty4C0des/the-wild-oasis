@@ -1,4 +1,7 @@
+import { forwardRef } from "react";
 import styled, { css } from "styled-components";
+import { useUser } from "../features/authentication/useUser";
+import { VISITOR_MESSAGE } from "../services/visitor";
 
 const sizes = {
   small: css`
@@ -61,7 +64,7 @@ const variations = {
   `,
 };
 
-const Button = styled.button`
+const StyledButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -89,9 +92,31 @@ const Button = styled.button`
   ${(props) => variations[props.variation]}
 `;
 
-Button.defaultProps = {
-  variation: "primary",
-  size: "medium",
-};
+/*
+  `write` marks a button that changes data. For a visitor in the read-only
+  demo it stays visible but disabled, and says why on hover.
+*/
+const Button = forwardRef(function Button(
+  { write = false, disabled, title, variation = "primary", size = "medium", ...props },
+  ref
+) {
+  const { isVisitor } = useUser();
+  const locked = write && isVisitor;
+  if (locked) {
+    delete props.as;
+    delete props.to;
+    delete props.onClick;
+  }
+  return (
+    <StyledButton
+      ref={ref}
+      variation={variation}
+      size={size}
+      disabled={disabled || locked}
+      title={locked ? VISITOR_MESSAGE : title}
+      {...props}
+    />
+  );
+});
 
 export default Button;

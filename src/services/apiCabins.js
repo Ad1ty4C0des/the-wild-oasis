@@ -1,3 +1,4 @@
+import { assertCanWrite } from "./visitor";
 import supabase, { supabaseUrl } from "./supabase";
 
 export async function getCabins() {
@@ -12,6 +13,8 @@ export async function getCabins() {
 }
 
 export async function createEditCabin(newCabin, id) {
+  await assertCanWrite();
+
   const hasImagePath = newCabin.image?.startsWith?.(supabaseUrl);
 
   const imageName = `${Math.random()}-${newCabin.image.name}`.replaceAll(
@@ -63,6 +66,8 @@ export async function createEditCabin(newCabin, id) {
 }
 
 export async function updateCabinPrice(id, regularPrice) {
+  await assertCanWrite();
+
   const { data, error } = await supabase
     .from("cabins")
     .update({ regularPrice })
@@ -79,6 +84,8 @@ export async function updateCabinPrice(id, regularPrice) {
 }
 
 export async function deleteCabin(id) {
+  await assertCanWrite();
+
   const { error } = await supabase.from("cabins").delete().eq("id", id);
 
   if (error) {
